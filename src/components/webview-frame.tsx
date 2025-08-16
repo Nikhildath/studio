@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { CardHeader } from '@/components/ui/card';
 
 interface WebviewFrameProps {
   url: string;
@@ -19,7 +19,7 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
   };
 
   return (
-    <div className="flex h-full w-full flex-col bg-background">
+    <div className="flex h-screen w-screen flex-col bg-background">
       <CardHeader className="flex flex-row items-center justify-between border-b bg-card p-2 text-primary sm:p-3">
         <h1 className="font-headline text-base font-bold sm:text-lg">
           AquaClima
@@ -42,14 +42,18 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
             </p>
           </div>
         )}
-        <iframe
-          key={iframeKey}
-          src={url}
-          onLoad={() => setLoading(false)}
-          className="h-full w-full border-0 bg-white"
-          title="AquaClima Website"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-        />
+        <div className="mx-auto h-full w-full max-w-lg md:max-w-none">
+          <div className="relative h-full w-full pt-[56.25%] md:pt-0">
+            <iframe
+              key={iframeKey}
+              src={url}
+              onLoad={() => setLoading(false)}
+              className="absolute top-0 left-0 h-full w-full border-0 bg-white"
+              title="AquaClima Website"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
