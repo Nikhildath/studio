@@ -33,7 +33,7 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
           <RefreshCw className="h-5 w-5" />
         </Button>
       </CardHeader>
-      <div className="relative flex-1">
+      <div className="relative flex-1 bg-white">
         {loading && (
           <div className="absolute z-10 flex h-full w-full flex-col items-center justify-center gap-4 bg-background/80 backdrop-blur-sm">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -46,7 +46,7 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
           key={iframeKey}
           src={url}
           onLoad={() => setLoading(false)}
-          className="h-full w-full border-0 bg-white"
+          className="h-full w-full border-0"
           title="AquaClima Website"
           sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
         />
