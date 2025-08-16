@@ -42,18 +42,14 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
             </p>
           </div>
         )}
-        <div className="mx-auto h-full w-full max-w-lg md:max-w-none">
-          <div className="relative h-full w-full pt-[56.25%] md:pt-0">
-            <iframe
-              key={iframeKey}
-              src={url}
-              onLoad={() => setLoading(false)}
-              className="absolute top-0 left-0 h-full w-full border-0 bg-white"
-              title="AquaClima Website"
-              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-            />
-          </div>
-        </div>
+        <iframe
+          key={iframeKey}
+          src={url}
+          onLoad={() => setLoading(false)}
+          className="h-full w-full border-0 bg-white"
+          title="AquaClima Website"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+        />
       </div>
     </div>
   );
