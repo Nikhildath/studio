@@ -9,14 +9,22 @@ interface WebviewFrameProps {
   url: string;
 }
 
+const DESKTOP_WIDTH = 1280; // A common desktop width to trigger desktop CSS breakpoints
+
 export function WebviewFrame({ url }: WebviewFrameProps) {
   const [loading, setLoading] = useState(true);
   const [iframeKey, setIframeKey] = useState(Date.now());
+  const iframeContainerRef = React.useRef<HTMLDivElement>(null);
 
   const handleRefresh = () => {
     setLoading(true);
     setIframeKey(Date.now());
   };
+
+  // Calculate the scale factor
+  const scale = iframeContainerRef.current
+    ? iframeContainerRef.current.offsetWidth / DESKTOP_WIDTH
+    : 1;
 
   return (
     <Card className="flex h-full w-full flex-col overflow-hidden shadow-2xl">
@@ -26,20 +34,27 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
           <RefreshCw className="h-5 w-5" />
         </Button>
       </CardHeader>
-      <CardContent className="relative flex flex-1 items-center justify-center p-0">
+      <CardContent ref={iframeContainerRef} className="relative flex flex-1 items-center justify-center p-0">
         {loading && (
           <div className="absolute z-10 flex h-full w-full flex-col items-center justify-center gap-4 bg-background/80 backdrop-blur-sm transition-opacity duration-300">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
             <p className="font-body text-muted-foreground">Loading environment...</p>
           </div>
         )}
-        <div style={{width: '100%', height: '100%', overflow: 'hidden'}}>
+        <div 
+          style={{ 
+            width: `${DESKTOP_WIDTH}px`, 
+            height: iframeContainerRef.current ? `${iframeContainerRef.current.offsetHeight / scale}px` : '100%',
+            transform: `scale(${scale})`,
+            transformOrigin: '0 0',
+            overflow: 'hidden',
+          }}
+        >
           <iframe
             key={iframeKey}
             src={url}
             onLoad={() => setLoading(false)}
             className="h-full w-full border-0 bg-white"
-            style={{transform: 'scale(1)', transformOrigin: '0 0', width: '100%', height: '100%'}}
             title="AquaClima Website"
             sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
           />
