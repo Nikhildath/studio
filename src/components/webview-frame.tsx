@@ -33,14 +33,17 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
             <p className="font-body text-muted-foreground">Loading environment...</p>
           </div>
         )}
-        <iframe
-          key={iframeKey}
-          src={url}
-          onLoad={() => setLoading(false)}
-          className="h-full w-full border-0 bg-white"
-          title="AquaClima Website"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-        />
+        <div style={{width: '100%', height: '100%', overflow: 'hidden'}}>
+          <iframe
+            key={iframeKey}
+            src={url}
+            onLoad={() => setLoading(false)}
+            className="h-full w-full border-0 bg-white"
+            style={{transform: 'scale(1)', transformOrigin: '0 0', width: '100%', height: '100%'}}
+            title="AquaClima Website"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+          />
+        </div>
       </CardContent>
     </Card>
   );
