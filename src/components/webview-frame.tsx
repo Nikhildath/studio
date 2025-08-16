@@ -52,7 +52,7 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
     <div className="flex h-full w-full flex-col bg-background">
       <CardHeader className="flex flex-row items-center justify-between border-b bg-card p-2 text-primary sm:p-3">
         <h1 className="font-headline text-base font-bold sm:text-lg">
-          AquaClima
+          CLIMANEER
         </h1>
         <Button
           variant="ghost"
@@ -86,7 +86,7 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
               src={url}
               onLoad={() => setLoading(false)}
               className="border-0"
-              title="AquaClima Website"
+              title="CLIMANEER Website"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               style={{ width: `${DESKTOP_WIDTH}px`, height: `${scaledHeight}px` }}
             />

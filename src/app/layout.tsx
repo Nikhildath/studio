@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'AquaClima APK',
+  title: 'CLIMANEER',
   description: 'A web-based APK for nikhildath.github.io/aquaclima',
 };
 
