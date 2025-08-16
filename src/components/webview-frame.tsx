@@ -10,12 +10,12 @@ interface WebviewFrameProps {
 }
 
 const DESKTOP_WIDTH = 1280;
-const DESKTOP_HEIGHT = 720;
 
 export function WebviewFrame({ url }: WebviewFrameProps) {
   const [loading, setLoading] = useState(true);
   const [iframeKey, setIframeKey] = useState(Date.now());
   const [scale, setScale] = useState(1);
+  const [scaledHeight, setScaledHeight] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleRefresh = () => {
@@ -27,14 +27,25 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
     const calculateScale = () => {
       if (containerRef.current) {
         const containerWidth = containerRef.current.offsetWidth;
-        setScale(containerWidth / DESKTOP_WIDTH);
+        const containerHeight = containerRef.current.offsetHeight;
+        const newScale = containerWidth / DESKTOP_WIDTH;
+        setScale(newScale);
+        setScaledHeight(containerHeight / newScale);
       }
     };
 
     calculateScale();
 
-    window.addEventListener('resize', calculateScale);
-    return () => window.removeEventListener('resize', calculateScale);
+    const resizeObserver = new ResizeObserver(calculateScale);
+    if (containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
+
+    return () => {
+      if (containerRef.current) {
+        resizeObserver.unobserve(containerRef.current);
+      }
+    };
   }, []);
 
   return (
@@ -61,24 +72,26 @@ export function WebviewFrame({ url }: WebviewFrameProps) {
             </p>
           </div>
         )}
-        <div
-          style={{
-            transform: `scale(${scale})`,
-            transformOrigin: 'top left',
-            width: DESKTOP_WIDTH,
-            height: DESKTOP_HEIGHT,
-          }}
-        >
-          <iframe
-            key={iframeKey}
-            src={url}
-            onLoad={() => setLoading(false)}
-            className="h-full w-full border-0"
-            title="AquaClima Website"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-            style={{ width: `${DESKTOP_WIDTH}px`, height: `${DESKTOP_HEIGHT}px` }}
-          />
-        </div>
+        {scale > 0 && (
+          <div
+            style={{
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+              width: DESKTOP_WIDTH,
+              height: scaledHeight,
+            }}
+          >
+            <iframe
+              key={iframeKey}
+              src={url}
+              onLoad={() => setLoading(false)}
+              className="border-0"
+              title="AquaClima Website"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+              style={{ width: `${DESKTOP_WIDTH}px`, height: `${scaledHeight}px` }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
